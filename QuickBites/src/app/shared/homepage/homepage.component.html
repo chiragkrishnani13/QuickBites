@@ -1,0 +1,25 @@
+
+<app-navbar></app-navbar>
+<div class="product-container">
+  <div class="product-card" *ngFor="let product of products">
+    <img src="https://images.pexels.com/photos/1653772/pexels-photo-1653772.jpeg" alt="{{ product.name }}">
+    <div class="product-details">
+      <h3>{{ product.name }}</h3>
+      <p class="price">₹{{ product.price }}</p>
+
+      <!-- Show Add to Cart button if quantity is 0 -->
+      <button  *ngIf="getQuantity(product) === 0 && !isLoggedInAdmin"
+              class="btn-cart"
+              (click)="addToCart(product)">
+        Add to Cart
+      </button>
+
+      <!-- Show quantity controls if quantity > 0 -->
+      <div *ngIf="getQuantity(product) > 0" class="quantity-control">
+        <button (click)="decreaseQuantity(product)">-</button>
+        <span>{{ getQuantity(product) }}</span>
+        <button (click)="increaseQuantity(product)">+</button>
+      </div>
+    </div>
+  </div>
+</div>

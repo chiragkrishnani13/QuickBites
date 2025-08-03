@@ -1,0 +1,69 @@
+<form [formGroup]="user" (ngSubmit)="onSubmit()">
+
+  <!-- Username -->
+  <label>Username:</label>
+  <input type="text" formControlName="username" placeholder="Enter Username">
+  <div *ngIf="user.get('username')?.touched && user.get('username')?.invalid">
+          
+        <small class="error">Username is required</small>
+  </div>
+  <div *ngIf="userNameError">
+          <small class="text-danger">*Username already Exists</small>
+    </div>  
+
+  <!-- Full Name -->
+  <label>Full Name:</label>
+  <input type="text" formControlName="fullName" placeholder="Enter Full Name">
+  <div *ngIf="user.get('fullName')?.touched && user.get('fullName')?.invalid">
+    <small class="error">Full Name is required</small>
+  </div>
+
+  <!-- Email -->
+  <label>Email:</label>
+  <input type="email" formControlName="email" placeholder="Enter Email">
+  <div *ngIf="user.get('email')?.touched && user.get('email')?.invalid">
+    <small class="error">Please enter a valid email</small>
+  </div>
+
+  <!-- Location -->
+  <label>Location:</label>
+  <input type="text" formControlName="location" placeholder="Enter Location">
+  <div *ngIf="user.get('location')?.touched && user.get('location')?.invalid">
+    <small class="error">Location is required</small>
+  </div>
+
+  <!-- Password -->
+  <label>Password:</label>
+  <input type="password" formControlName="password" placeholder="Enter Password">
+  <div *ngIf="user.get('password')?.touched && user.get('password')?.invalid">
+    <small class="error">Password is required</small>
+  </div>
+
+  <!-- Confirm Password -->
+  <label>Confirm Password:</label>
+  <input type="password" formControlName="confirmPassword" placeholder="Confirm Password">
+  <div *ngIf="user.get('confirmPassword')?.touched && user.get('confirmPassword')?.invalid">
+    <small class="error">Confirm Password is required</small>
+  </div>
+
+  <!-- User Type -->
+  <label>User Type:</label>
+  <select formControlName="userType">
+    <option value="" disabled selected>Select User Type</option>
+    <option value="Candidate">Candidate</option>
+    <option value="Admin">Admin</option>
+  </select>
+  <div *ngIf="user.get('userType')?.touched && user.get('userType')?.invalid">
+    <small class="error">Please select a user type</small>
+  </div>
+
+  <div>
+    Already have account <a routerLink="/login">login</a>
+  </div>
+
+
+
+  <!-- Submit Button -->
+  <button type="submit" [disabled]="user.invalid">Register</button>
+
+</form>

@@ -1,0 +1,12 @@
+<div class="navbar">
+  <h1 class="logo">QuickBites</h1>
+  <input 
+    type="text" 
+    placeholder="Search items..." 
+    (input)="onSearchChange($event)"
+  >
+  <div class="nav-buttons">
+    <button (click)="navigateCart()" *ngIf="isLoggedInCandiate" class="btn">Cart</button>
+    <button (click)="navigate()" *ngIf="isLoggedInAdmin" class="btn">Add Stock</button>
+  </div>
+</div>

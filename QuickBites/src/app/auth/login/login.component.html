@@ -1,0 +1,51 @@
+<div class="login-container">
+  <div class="login-card">
+    <h3 class="text-center mb-4">Login</h3>
+    <form [formGroup]="loginFormGroup" (ngSubmit)="submitForm()">
+
+      <!-- Username -->
+      <div class="form-group mb-3">
+        <label for="username">Username</label>
+        <input 
+          type="text" 
+          class="form-control" 
+          id="username" 
+          placeholder="Enter Username" 
+          formControlName="username">
+        <div *ngIf="isRequired('username')">
+          <small class="text-danger">* Username is required</small>
+        </div>
+      </div>
+
+      <!-- Password -->
+      <div class="form-group mb-3">
+        <label for="password">Password</label>
+        <input 
+          type="password" 
+          class="form-control" 
+          id="password" 
+          placeholder="Enter Password" 
+          formControlName="password">
+        <div *ngIf="isRequired('password')">
+          <small class="text-danger">* Password is required</small>
+        </div>
+      </div>
+
+      <!-- Invalid credentials -->
+      <div *ngIf="invalidCredentials" class="mb-2">
+        <small class="text-danger">* Incorrect username or password</small>
+      </div>
+
+      <!-- Submit button -->
+      <button type="submit" class="btn btn-login w-100" [disabled]="loginFormGroup.invalid">
+        Login
+      </button>
+
+      <!-- Signup link -->
+      <div class="mt-3 text-center">
+        <span>New to app? </span><a routerLink="/register">Create account</a>
+      </div>
+
+    </form>
+  </div>
+</div>

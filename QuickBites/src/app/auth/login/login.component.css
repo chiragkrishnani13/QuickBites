@@ -1,0 +1,89 @@
+/* Page container */
+.login-container {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 15px;
+}
+
+/* Card styling */
+.login-card {
+  background: #ffffff;
+  padding: 30px 25px;
+  border-radius: 12px;
+  width: 100%;
+  max-width: 400px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+  animation: fadeIn 0.6s ease-in-out;
+}
+
+/* Title */
+.login-card h3 {
+  font-weight: bold;
+  color: #ff4d4d;
+}
+
+/* Input fields */
+.form-control {
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  padding: 10px;
+  transition: all 0.3s ease;
+}
+
+.form-control:focus {
+  border-color: #ff4d4d;
+  box-shadow: 0 0 6px rgba(255, 77, 77, 0.4);
+  outline: none;
+}
+
+/* Error messages */
+.text-danger {
+  font-size: 13px;
+}
+
+/* Login button */
+.btn-login {
+  background: linear-gradient(135deg, #ff4d4d, #ff6666);
+  border: none;
+  padding: 10px;
+  border-radius: 8px;
+  font-weight: bold;
+  color: white;
+  font-size: 16px;
+  transition: background 0.3s ease, transform 0.2s ease;
+}
+
+.btn-login:hover:enabled {
+  background: linear-gradient(135deg, #ff3333, #ff4d4d);
+  transform: translateY(-2px);
+}
+
+.btn-login:disabled {
+  background: #ccc;
+  cursor: not-allowed;
+}
+
+/* Links */
+a {
+  color: #ff4d4d;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* Animation */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

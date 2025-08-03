@@ -1,0 +1,80 @@
+/* Page container */
+.product-container {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #ff4d4d, #ff9966);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 15px;
+}
+
+/* Card styling */
+.product-card {
+  background: #fff;
+  padding: 30px 25px;
+  border-radius: 12px;
+  width: 100%;
+  max-width: 450px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+  animation: fadeIn 0.6s ease-in-out;
+}
+
+/* Title */
+.product-card h3 {
+  font-weight: bold;
+  color: #ff4d4d;
+  margin-bottom: 20px;
+}
+
+/* Labels */
+label {
+  font-weight: 500;
+  color: #333;
+}
+
+/* Inputs & textarea */
+.form-control {
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  padding: 10px;
+  font-size: 14px;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.form-control:focus {
+  border-color: #ff4d4d;
+  box-shadow: 0 0 6px rgba(255, 77, 77, 0.4);
+  outline: none;
+}
+
+/* Error text */
+.text-danger {
+  font-size: 13px;
+}
+
+/* Submit button */
+.btn-primary {
+  background: linear-gradient(135deg, #ff4d4d, #ff6666);
+  border: none;
+  border-radius: 8px;
+  font-weight: bold;
+  padding: 10px;
+  font-size: 16px;
+  transition: background 0.3s ease, transform 0.2s ease;
+}
+
+.btn-primary:hover:enabled {
+  background: linear-gradient(135deg, #ff3333, #ff4d4d);
+  transform: translateY(-2px);
+}
+
+.btn-primary:disabled {
+  background: #ccc;
+  cursor: not-allowed;
+}
+
+/* Animation */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-15px); }
+  to { opacity: 1; transform: translateY(0); }
+}

@@ -1,0 +1,50 @@
+
+<div class="cart-container">
+  <h2>Your Cart</h2>
+
+  <!-- Happy Hour Banner -->
+  <div *ngIf="isHappyHourNow" class="happy-hour-banner">
+    🎉 Happy Hour is ON! {{ adminService.happyHour.discountPercent }}% off applied
+  </div>
+
+  <!-- Empty Cart -->
+  <div *ngIf="cartItems.length === 0">
+    <p>Your cart is empty.</p>
+  </div>
+
+  <!-- Cart Items -->
+  <div class="cart-item" *ngFor="let item of cartItems">
+    <!-- Product Image -->
+    <img src="https://images.pexels.com/photos/7625089/pexels-photo-7625089.jpeg" class="cart-img">
+
+    <!-- Product Details -->
+    <div class="cart-info">
+      <h3>{{ item.name }}</h3>
+
+      <!-- Price display -->
+      <div *ngIf="isHappyHourNow; else normalPrice">
+        <p class="old-price">₹{{ item.price }}</p>
+        <p class="happy-price">
+          ₹{{ item.price - (item.price * adminService.happyHour.discountPercent / 100) }}
+        </p>
+      </div>
+
+      <ng-template #normalPrice>
+        <p class="price">₹{{ item.price }}</p>
+      </ng-template>
+
+      <!-- Quantity controls -->
+      <div class="quantity-control">
+        <button (click)="decreaseQuantity(item)">-</button>
+        <span>{{ item.quantity }}</span>
+        <button (click)="increaseQuantity(item)">+</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Total -->
+  <div *ngIf="cartItems.length > 0" class="cart-total">
+    <h3>Total: ₹{{ total }}</h3>
+    <button class="btn-checkout" (click)="checkout()">Checkout</button>
+  </div>
+</div>
